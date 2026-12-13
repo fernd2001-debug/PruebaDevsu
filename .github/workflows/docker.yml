@@ -1,0 +1,33 @@
+name: Verificar despliegue bancario
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: docker compose config --quiet
+      - run: docker compose up --build -d
+      - run: node verificar.mjs --concurrencia
+      - name: Comprobar persistencia y eventos pendientes después del reinicio
+        shell: bash
+        run: |
+          docker compose stop cuentas
+          cliente=$(jq -c '.item[0].request.body.raw | fromjson | .identificacion="CI-REINICIO" | .nombre="Prueba de reinicio"' Banco.postman_collection.json)
+          id=$(curl -fsS --json "$cliente" http://127.0.0.1:8081/api/clientes | jq -er '.clienteId')
+          docker compose start cuentas
+          curl --retry 30 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:8082/api/cuentas/585545 | jq -e '.saldoDisponible == 200'
+          curl --retry 15 --retry-delay 1 --retry-all-errors -fsS "http://127.0.0.1:8082/api/reportes?fecha=2022-02-08,2022-02-10&cliente=$id" |
+            jq -e '.cliente == "Prueba de reinicio" and .cuentas == [] and .movimientos == []'
+      - if: failure()
+        run: docker compose logs --tail=120
+      - if: always()
+        run: docker compose down

@@ -1,0 +1,714 @@
+{
+  "info": {
+    "name": "Banco · casos Devsu",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "clientes",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "cuentas",
+      "value": "http://localhost:8082"
+    }
+  ],
+  "item": [
+    {
+      "name": "Jose Lema",
+      "request": {
+        "method": "POST",
+        "url": "{{clientes}}/api/clientes",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Jose Lema\",\n  \"direccion\": \"Otavalo sn y principal\",\n  \"telefono\": \"098254785\",\n  \"contrasena\": \"1234\",\n  \"estado\": true,\n  \"identificacion\": \"DEMO-0\",\n  \"edad\": 30,\n  \"genero\": \"Sin especificar\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201\", () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"id0\",pm.response.json().clienteId);",
+              "pm.test(\"Nombre\", () => pm.expect(pm.response.json().nombre).to.eql(\"Jose Lema\"));",
+              "pm.test(\"Sin claves\", () => pm.expect(['contrasena','claveHash'].some(k => k in pm.response.json())).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Marianela Montalvo",
+      "request": {
+        "method": "POST",
+        "url": "{{clientes}}/api/clientes",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Marianela Montalvo\",\n  \"direccion\": \"Amazonas y NNUU\",\n  \"telefono\": \"097548965\",\n  \"contrasena\": \"5678\",\n  \"estado\": true,\n  \"identificacion\": \"DEMO-1\",\n  \"edad\": 31,\n  \"genero\": \"Sin especificar\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201\", () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"id1\",pm.response.json().clienteId);",
+              "pm.test(\"Nombre\", () => pm.expect(pm.response.json().nombre).to.eql(\"Marianela Montalvo\"));",
+              "pm.test(\"Sin claves\", () => pm.expect(['contrasena','claveHash'].some(k => k in pm.response.json())).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Juan Osorio",
+      "request": {
+        "method": "POST",
+        "url": "{{clientes}}/api/clientes",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Juan Osorio\",\n  \"direccion\": \"13 junio y Equinoccial\",\n  \"telefono\": \"098874587\",\n  \"contrasena\": \"1245\",\n  \"estado\": true,\n  \"identificacion\": \"DEMO-2\",\n  \"edad\": 32,\n  \"genero\": \"Sin especificar\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201\", () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"id2\",pm.response.json().clienteId);",
+              "pm.test(\"Nombre\", () => pm.expect(pm.response.json().nombre).to.eql(\"Juan Osorio\"));",
+              "pm.test(\"Sin claves\", () => pm.expect(['contrasena','claveHash'].some(k => k in pm.response.json())).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cliente temporal",
+      "request": {
+        "method": "POST",
+        "url": "{{clientes}}/api/clientes",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Cliente temporal\",\n  \"direccion\": \"Centro\",\n  \"telefono\": \"000000000\",\n  \"contrasena\": \"1111\",\n  \"estado\": true,\n  \"identificacion\": \"DEMO-3\",\n  \"edad\": 33,\n  \"genero\": \"Sin especificar\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201\", () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"id3\",pm.response.json().clienteId);",
+              "pm.test(\"Nombre\", () => pm.expect(pm.response.json().nombre).to.eql(\"Cliente temporal\"));",
+              "pm.test(\"Sin claves\", () => pm.expect(['contrasena','claveHash'].some(k => k in pm.response.json())).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Listar clientes",
+      "request": {
+        "method": "GET",
+        "url": "{{clientes}}/api/clientes",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Clientes de la demostración\", () => pm.expect(pm.response.json().length).to.eql(4));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar cliente",
+      "request": {
+        "method": "GET",
+        "url": "{{clientes}}/api/clientes/{{id3}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cambiar dirección",
+      "request": {
+        "method": "PUT",
+        "url": "{{clientes}}/api/clientes/{{id3}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Cliente temporal\",\n  \"direccion\": \"Norte\",\n  \"telefono\": \"000000000\",\n  \"contrasena\": \"1111\",\n  \"estado\": true,\n  \"identificacion\": \"DEMO-3\",\n  \"edad\": 33,\n  \"genero\": \"Sin especificar\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Nueva dirección\", () => pm.expect(pm.response.json().direccion).to.eql(\"Norte\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Baja lógica",
+      "request": {
+        "method": "DELETE",
+        "url": "{{clientes}}/api/clientes/{{id3}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"204\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Abrir 478758",
+      "request": {
+        "method": "POST",
+        "url": "{{cuentas}}/api/cuentas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroCuenta\": \"478758\",\n  \"clienteId\": \"{{id0}}\",\n  \"saldoInicial\": 2000,\n  \"tipoCuenta\": \"Ahorros\",\n  \"estado\": true\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Número, tipo y saldo de apertura\", () => pm.expect([pm.response.json().numeroCuenta,pm.response.json().tipoCuenta,pm.response.json().saldoDisponible]).to.eql([\"478758\",\"Ahorros\",2000]));",
+              "pm.test(\"Titular\", () => pm.expect(pm.response.json().clienteId).to.eql(pm.collectionVariables.get(\"id0\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Abrir 225487",
+      "request": {
+        "method": "POST",
+        "url": "{{cuentas}}/api/cuentas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroCuenta\": \"225487\",\n  \"clienteId\": \"{{id1}}\",\n  \"saldoInicial\": 100,\n  \"tipoCuenta\": \"Corriente\",\n  \"estado\": true\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Número, tipo y saldo de apertura\", () => pm.expect([pm.response.json().numeroCuenta,pm.response.json().tipoCuenta,pm.response.json().saldoDisponible]).to.eql([\"225487\",\"Corriente\",100]));",
+              "pm.test(\"Titular\", () => pm.expect(pm.response.json().clienteId).to.eql(pm.collectionVariables.get(\"id1\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Abrir 495878",
+      "request": {
+        "method": "POST",
+        "url": "{{cuentas}}/api/cuentas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroCuenta\": \"495878\",\n  \"clienteId\": \"{{id2}}\",\n  \"saldoInicial\": 0,\n  \"tipoCuenta\": \"Ahorros\",\n  \"estado\": true\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Número, tipo y saldo de apertura\", () => pm.expect([pm.response.json().numeroCuenta,pm.response.json().tipoCuenta,pm.response.json().saldoDisponible]).to.eql([\"495878\",\"Ahorros\",0]));",
+              "pm.test(\"Titular\", () => pm.expect(pm.response.json().clienteId).to.eql(pm.collectionVariables.get(\"id2\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Abrir 496825",
+      "request": {
+        "method": "POST",
+        "url": "{{cuentas}}/api/cuentas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroCuenta\": \"496825\",\n  \"clienteId\": \"{{id1}}\",\n  \"saldoInicial\": 540,\n  \"tipoCuenta\": \"Ahorros\",\n  \"estado\": true\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Número, tipo y saldo de apertura\", () => pm.expect([pm.response.json().numeroCuenta,pm.response.json().tipoCuenta,pm.response.json().saldoDisponible]).to.eql([\"496825\",\"Ahorros\",540]));",
+              "pm.test(\"Titular\", () => pm.expect(pm.response.json().clienteId).to.eql(pm.collectionVariables.get(\"id1\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Abrir 585545",
+      "request": {
+        "method": "POST",
+        "url": "{{cuentas}}/api/cuentas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroCuenta\": \"585545\",\n  \"clienteId\": \"{{id0}}\",\n  \"saldoInicial\": 1000,\n  \"tipoCuenta\": \"Corriente\",\n  \"estado\": true\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Número, tipo y saldo de apertura\", () => pm.expect([pm.response.json().numeroCuenta,pm.response.json().tipoCuenta,pm.response.json().saldoDisponible]).to.eql([\"585545\",\"Corriente\",1000]));",
+              "pm.test(\"Titular\", () => pm.expect(pm.response.json().clienteId).to.eql(pm.collectionVariables.get(\"id0\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Operar 478758",
+      "request": {
+        "method": "POST",
+        "url": "{{cuentas}}/api/movimientos",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroCuenta\": \"478758\",\n  \"valor\": -575,\n  \"fecha\": \"2022-02-10\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Saldo\",()=>pm.expect(pm.response.json().saldo).to.eql(1425)); pm.collectionVariables.set(\"mov\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Operar 225487",
+      "request": {
+        "method": "POST",
+        "url": "{{cuentas}}/api/movimientos",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroCuenta\": \"225487\",\n  \"valor\": 600,\n  \"fecha\": \"2022-02-10\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Saldo\",()=>pm.expect(pm.response.json().saldo).to.eql(700)); pm.collectionVariables.set(\"mov\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Operar 495878",
+      "request": {
+        "method": "POST",
+        "url": "{{cuentas}}/api/movimientos",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroCuenta\": \"495878\",\n  \"valor\": 150,\n  \"fecha\": \"2022-02-10\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Saldo\",()=>pm.expect(pm.response.json().saldo).to.eql(150)); pm.collectionVariables.set(\"mov\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Operar 496825",
+      "request": {
+        "method": "POST",
+        "url": "{{cuentas}}/api/movimientos",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroCuenta\": \"496825\",\n  \"valor\": -540,\n  \"fecha\": \"2022-02-08\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Saldo\",()=>pm.expect(pm.response.json().saldo).to.eql(0)); pm.collectionVariables.set(\"mov\",pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rechazar sobregiro",
+      "request": {
+        "method": "POST",
+        "url": "{{cuentas}}/api/movimientos",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroCuenta\": \"496825\",\n  \"valor\": -1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"Mensaje\",()=>pm.expect(pm.response.json().mensaje).to.eql(\"Saldo no disponible\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Listar cuentas",
+      "request": {
+        "method": "GET",
+        "url": "{{cuentas}}/api/cuentas",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Cinco cuentas\", () => pm.expect(pm.response.json().length).to.eql(5));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar cuenta",
+      "request": {
+        "method": "GET",
+        "url": "{{cuentas}}/api/cuentas/496825",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Saldo intacto tras el rechazo\", () => pm.expect(pm.response.json().saldoDisponible).to.eql(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Desactivar cuenta",
+      "request": {
+        "method": "PATCH",
+        "url": "{{cuentas}}/api/cuentas/585545",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": false\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Estado\", () => pm.expect(pm.response.json().estado).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reactivar cuenta",
+      "request": {
+        "method": "PATCH",
+        "url": "{{cuentas}}/api/cuentas/585545",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": true\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Estado\", () => pm.expect(pm.response.json().estado).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Historial",
+      "request": {
+        "method": "GET",
+        "url": "{{cuentas}}/api/movimientos",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Cuatro movimientos confirmados\", () => pm.expect(pm.response.json().length).to.eql(4));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Detalle",
+      "request": {
+        "method": "GET",
+        "url": "{{cuentas}}/api/movimientos/{{mov}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Retiro total\", () => pm.expect(pm.response.json().valor).to.eql(-540));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Anotar retiro",
+      "request": {
+        "method": "PATCH",
+        "url": "{{cuentas}}/api/movimientos/{{mov}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"descripcion\": \"Retiro total\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Descripción\", () => pm.expect(pm.response.json().descripcion).to.eql(\"Retiro total\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Estado de Marianela",
+      "request": {
+        "method": "GET",
+        "url": "{{cuentas}}/api/reportes?fecha=2022-02-08,2022-02-10&cliente={{id1}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Historial\",()=>pm.expect(pm.response.json().movimientos.map(m=>m.saldo)).to.eql([700,0]));",
+              "pm.test(\"Cliente\", () => pm.expect(pm.response.json().cliente).to.eql(\"Marianela Montalvo\"));",
+              "pm.test(\"Cuentas y saldos\", () => pm.expect(pm.response.json().cuentas.map(c => [c.numeroCuenta,c.tipoCuenta,c.saldoInicial,c.estado,c.saldoDisponible])).to.eql([[\"225487\",\"Corriente\",100,true,700],[\"496825\",\"Ahorros\",540,true,0]]));",
+              "pm.test(\"Fechas y movimientos\", () => pm.expect(pm.response.json().movimientos.map(m => [m.fecha,m.numeroCuenta,m.valor,m.saldo])).to.eql([[\"2022-02-10\",\"225487\",600,700],[\"2022-02-08\",\"496825\",-540,0]]));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

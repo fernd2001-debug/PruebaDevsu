@@ -1,0 +1,6 @@
+.tools/
+**/target/
+.idea/
+*.iml
+.env
+*.zip
