@@ -50,6 +50,7 @@ class Banco {
         c.saldoInicial = datos.saldoInicial();
         c.saldoDisponible = c.saldoInicial;
         c.estado = datos.estado();
+        // Con el número ya asignado, save podría actualizar una cuenta existente.
         em.persist(c);
         // El repositorio traduce la violación de clave única a una excepción de Spring.
         cuentas.flush();
@@ -69,10 +70,12 @@ class Banco {
     }
 
     Movimiento registrar(Operacion op) {
+        // Si llegan dos retiros a la vez, el segundo debe leer el saldo que dejó el primero.
         Cuenta c = bloquear(op.numeroCuenta());
         validarActivo(c.clienteId);
         LocalDate hoy = LocalDate.now(ZoneId.of("America/Bogota"));
         LocalDate fecha = op.fecha() == null ? hoy : Fechas.leer(op.fecha());
+        // Insertar un movimiento antes del último obligaría a recalcular los saldos posteriores.
         var ultimo = movimientos.findFirstByNumeroCuentaOrderByFechaDescIdDesc(c.numeroCuenta);
         if (fecha.isAfter(hoy) || ultimo.filter(m -> fecha.isBefore(m.fecha)).isPresent()) {
             throw new ResponseStatusException(BAD_REQUEST, "Fecha futura o anterior al último movimiento");
@@ -89,10 +92,12 @@ class Banco {
         return m;
     }
 
+    // Un depósito entre las dos consultas podría dejar el historial y el saldo desfasados.
     @Transactional(readOnly=true, isolation=Isolation.REPEATABLE_READ)
     Reporte reporte(UUID id, LocalDate inicio, LocalDate fin) {
         if (inicio.isAfter(fin)) throw new ResponseStatusException(BAD_REQUEST, "Rango invertido");
         String nombre = titular(id).nombre;
+        // El rango de fechas solo filtra los movimientos. Las cuentas sin actividad también se muestran.
         var lista = cuentas.findByClienteIdOrderByNumeroCuenta(id);
         var numeros = lista.stream().map(c -> c.numeroCuenta).toList();
         return new Reporte(nombre, lista, movimientos.findByNumeroCuentaInAndFechaBetweenOrderByFechaDescIdDesc(

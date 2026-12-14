@@ -13,6 +13,7 @@ record Datos(@NotBlank @Size(max=255) String nombre, @NotBlank @Size(max=255) St
              @NotBlank @Size(max=255) String direccion, @NotBlank @Size(max=255) String telefono,
              @NotBlank @Size(min=4, max=18) String contrasena, @NotNull Boolean estado) {
     Datos {
+        // Evita duplicados por espacios al inicio o al final de la identificación.
         if (identificacion != null) identificacion = identificacion.strip();
     }
 }
@@ -65,6 +66,7 @@ class ServicioClientes {
     }
 
     private Vista publicar(Cliente c) {
+        // Si falla el registro del evento, se revierte también el cambio del cliente.
         clientes.saveAndFlush(c);
         jdbc.update("insert into eventos_cliente(cliente_id,nombre,estado) values (?,?,?)",
                 c.clienteId, c.nombre, c.estado);

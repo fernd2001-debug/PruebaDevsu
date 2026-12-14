@@ -21,6 +21,7 @@ public class Cuenta {
         if (nuevo.signum() < 0) {
             throw new ResponseStatusException(UNPROCESSABLE_ENTITY, "Saldo no disponible");
         }
+        // NUMERIC(19,2) deja 17 dígitos para la parte entera del saldo.
         if (nuevo.compareTo(BigDecimal.TEN.pow(17)) >= 0) {
             throw new ResponseStatusException(UNPROCESSABLE_ENTITY, "Saldo fuera de rango");
         }

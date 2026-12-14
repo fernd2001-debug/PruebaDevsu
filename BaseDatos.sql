@@ -25,6 +25,7 @@ create table eventos_cliente (
 );
 create index pendientes on eventos_cliente(procesado,id);
 
+-- Cuentas mantiene los datos del titular al día con los eventos de Clientes.
 create table titular (
     cliente_id uuid primary key,
     nombre varchar(255) not null,
@@ -51,4 +52,5 @@ create table movimiento (
     saldo numeric(19,2) not null check (saldo >= 0),
     descripcion varchar(255)
 );
+-- El id desempata los movimientos del mismo día.
 create index historial on movimiento(numero_cuenta,fecha,id);

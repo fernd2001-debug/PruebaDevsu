@@ -30,6 +30,7 @@ for (const { name, request } of coleccion.item) {
     body: request.body && sustituir(request.body.raw)
   }
   let respuesta = await solicitar(url, opciones)
+  // Clientes puede responder 201 antes de que Cuentas reciba el alta.
   if (method === 'POST' && url.endsWith('/cuentas')) {
     for (let i = 0; respuesta.status === 404 && i < 10; i++) {
       await esperar(500)

@@ -126,6 +126,7 @@ class BancoTest {
         comprobarCuenta("002", 101, 1);
     }
 
+    // La restricción permite abrir la cuenta y fuerza el fallo al actualizar el saldo.
     @Test
     @Sql(statements = "alter table cuenta add constraint fallo_saldo check (numero_cuenta <> '009' or saldo_disponible = 100)")
     @Sql(statements = "alter table cuenta drop constraint fallo_saldo", executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD)

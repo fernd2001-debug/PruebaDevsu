@@ -19,6 +19,7 @@ public class Cliente extends Persona {
     }
 
     void eliminar() {
+        // Un cliente inactivo se puede reactivar. Al eliminarlo queda fuera de las consultas.
         estado = false;
         eliminado = true;
     }

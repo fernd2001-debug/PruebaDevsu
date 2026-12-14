@@ -33,6 +33,7 @@ class ConsumidorClientes {
                 t = new Titular();
                 t.clienteId = e.cliente();
             }
+            // Reprocesar el alta original no debe reactivar a un cliente dado de baja.
             if (e.id() > t.ultimoEvento) {
                 t.nombre = e.nombre();
                 t.estado = e.activo();
